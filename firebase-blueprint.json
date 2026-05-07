@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Recipe": {
+      "title": "Recipe",
+      "description": "A generated or shared recipe.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The name of the recipe." },
+        "ingredients": { "type": "array", "items": { "type": "string" }, "description": "List of required ingredients." },
+        "instructions": { "type": "array", "items": { "type": "string" }, "description": "Step-by-step cooking instructions." },
+        "imageUrl": { "type": "string", "description": "Optional image URL." },
+        "authorId": { "type": "string", "description": "UID of the user who saved it." },
+        "authorName": { "type": "string", "description": "Display name of the author." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation." },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Relevant tags (e.g., keto, quick, spicy)." },
+        "theme": { "type": "string", "description": "The original theme or ingredients used to generate this." }
+      },
+      "required": ["title", "ingredients", "instructions", "authorId", "authorName", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/recipes/{recipeId}": {
+      "schema": "Recipe",
+      "description": "A collection of shared recipes."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles for identity."
+    }
+  }
+}

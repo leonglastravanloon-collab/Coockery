@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  
+  --color-sage: #7d8c7c;
+  --color-sage-light: #9baa9a;
+  --color-cream: #fdfcf9;
+  --color-terracotta: #cc7e63;
+  --color-clay: #4a4238;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-clay font-sans antialiased;
+  }
+}
+
+.recipe-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.clay-border {
+  border-color: rgba(74, 66, 56, 0.1);
+}
